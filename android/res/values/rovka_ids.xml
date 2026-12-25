@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rovka Reader: ids used in code whose old layouts were removed -->
+<resources>
+    <item type="id" name="book_progress"/>
+    <!-- the library's item actions (the old context menus are removed) -->
+    <item type="id" name="book_back_to_reading"/>
+    <item type="id" name="book_delete"/>
+    <item type="id" name="book_opds_root"/>
+    <item type="id" name="book_open"/>
+    <item type="id" name="book_recent_books"/>
+    <item type="id" name="book_recent_goto"/>
+    <item type="id" name="book_recent_remove"/>
+    <item type="id" name="book_root"/>
+    <item type="id" name="book_sort_order"/>
+    <item type="id" name="catalog_add"/>
+    <item type="id" name="catalog_delete"/>
+    <item type="id" name="catalog_edit"/>
+    <item type="id" name="catalog_open"/>
+    <item type="id" name="folder_delete"/>
+    <item type="id" name="folder_open"/>
+    <item type="id" name="folder_to_favorites"/>
+    <!-- reader actions (the old reader menu xml is removed) -->
+    <item type="id" name="cr3_go_back"/>
+    <item type="id" name="cr3_go_forward"/>
+    <item type="id" name="cr3_go_previous_book"/>
+    <item type="id" name="cr3_go_toc"/>
+    <item type="id" name="cr3_mi_about"/>
+    <item type="id" name="cr3_mi_book_info"/>
+    <item type="id" name="cr3_mi_bookmarks"/>
+    <item type="id" name="cr3_mi_exit"/>
+    <item type="id" name="cr3_mi_font_next"/>
+    <item type="id" name="cr3_mi_font_previous"/>
+    <item type="id" name="cr3_mi_font_size_decrease"/>
+    <item type="id" name="cr3_mi_font_size_increase"/>
+    <item type="id" name="cr3_mi_go_page"/>
+    <item type="id" name="cr3_mi_go_percent"/>
+    <item type="id" name="cr3_mi_open_file"/>
+    <item type="id" name="cr3_mi_options"/>
+    <item type="id" name="cr3_mi_search"/>
+    <item type="id" name="cr3_mi_select_text"/>
+    <item type="id" name="cr3_mi_toggle_autoscroll"/>
+    <item type="id" name="cr3_mi_toggle_day_night"/>
+    <item type="id" name="cr3_mi_toggle_document_styles"/>
+    <item type="id" name="cr3_mi_toggle_text_autoformat"/>
+    <item type="id" name="cr3_mi_tts_play"/>
+    <item type="id" name="cr3_mi_user_manual"/>
+</resources>

@@ -1,0 +1,141 @@
+# Rovka Reader help. Format: "@key|Title|Subtitle" new topic, "?" question, "-" step,
+# ">action|Button label" a button at the end. {key} = a button of the app with its icon.
+
+@start|Getting started|Adding books, opening from other apps
+?Add books from your phone
+-Open the {library} tab at the bottom.
+-Tap Add book.
+-Pick the books (several at once is fine). EPUB, FB2, MOBI, TXT and HTML work.
+-The books are copied into the library and show up under All books.
+>add_book|Add book
+?Open a book from a file manager or the browser
+-Tap the book in the file manager or in your downloads.
+-Choose Open with: Rovka Reader.
+-The book opens and is added to the library as well.
+?Download a book from an online catalog
+-Open the {catalogs} tab.
+-Pick a catalog, search or browse, and tap the book.
+-The downloaded book goes into the library.
+>catalogs|Catalogs
+
+@read|Reading|Turning pages, tap zones, reader menu
+?Turning pages
+-Tap the right edge of the screen for the next page, the left edge for the previous one.
+-You can also swipe, or use the volume keys.
+?The reader menu
+-Tap the middle of the screen.
+-At the top: jumping between chapters and the slider; at the bottom: {toc}, {bookmarks}, {search}, {tts}, {aa}.
+-Tap the text to close the menu.
+?Go to a page or a percentage
+-Tap the middle of the screen and drag the slider.
+-For an exact page, tap the page number above the slider.
+?What a tap does on each part of the screen
+-Tap the middle, then {tapzones} in the menu.
+-Pick a zone and choose what a tap and a long press should do.
+?Pages or scrolling
+-Tap the middle, then {aa}.
+-Under Paging choose Pages or Scroll.
+
+@look|Appearance|Font, margins, light and dark mode, colors
+?Font size and typeface
+-While reading, tap the middle of the screen.
+-Tap {aa}.
+-Use the buttons to make the text bigger or smaller; pick the typeface below.
+?Dark mode
+-Tap the middle of the screen.
+-Tap {night} at the top of the menu. Switch back the same way.
+-To follow the phone: {aa} → Follow the phone.
+?Background: light, sepia, dark, black
+-Tap the middle, then {aa}.
+-Choose under Background. A dark background makes the whole app dark.
+?Margins and line spacing
+-Tap the middle, then {aa}.
+-Choose under Line spacing and Margins.
+?Your own background and text color
+-Open {settings} → Page and layout.
+-At the bottom: Own colors and themes → Text color or Background color.
+-Pick a suggested color or set it with the sliders, then Done.
+>settings|Open settings
+?The header (title, page number, battery)
+-{settings} → Header and status line.
+-Turn on or off what it shows, and set its size and color.
+>settings|Open settings
+
+@notes|Contents, bookmarks, notes|Jump to a chapter, highlight, note
+?Jump to a chapter
+-Tap the middle, then {toc}.
+-Tap the chapter. The current chapter is highlighted.
+?Bookmarks
+-Tap the middle, then {bookmarks}, and there: At this page.
+-Tap a bookmark in the list to jump back there.
+?Highlight text or add a note
+-Long press the text and drag your finger to select.
+-On the bar that appears: Highlight, Note, Copy, Share or Search.
+-Highlights and notes are in the {bookmarks} list.
+?Look up a word in a dictionary
+-Long press the word, then on the bar More → Choose dictionary.
+
+@find|Search in the text|Without accents too, step through the hits
+?Search in the book
+-Tap the middle, then {search}.
+-Type the word. Accents do not matter.
+-It stops at the first hit; use the arrows at the bottom for the next or previous one.
+?Search among your books
+-On Home or in the Library, tap the search field.
+-Title, author or series, accents do not matter. Hits come while you type.
+
+@tts|Read aloud|Voice, speed, timer
+?Start reading aloud
+-Tap the middle, then {tts}.
+-The read-aloud bar appears at the bottom: play, pause, previous and next sentence.
+?Speed, voice, volume
+-Set them with the sliders on the read-aloud bar.
+-Pick the voice with the settings button, from the phone's text-to-speech engine.
+?A timer against falling asleep
+-In the read-aloud settings: Stop when the phone does not move.
+-If the phone stays still for a while, reading aloud stops.
+
+@library|Library|Favorites, reading state, search, sorting
+?Favorites
+-Long press the book, then tap edit.
+-Turn on Among favorites, and Save.
+-Favorites come first on Home and in the Library.
+?Reading state (Reading now, To read, Finished)
+-A book you open goes to Reading now by itself.
+-By hand: long press the book → edit → Reading.
+?Sorting
+-In a list, open the menu (three dots) in the header and choose Sorting order.
+-Sort by title, author, date and more.
+?Delete a book
+-Long press the book, then in edit: Delete book file.
+-The library's copy is deleted; the original file stays on your phone.
+>library|Open the library
+
+@catalogs|Online catalogs|Downloading free books
+?What is an online catalog?
+-A list of free or own libraries (OPDS) you can download from directly.
+-Open the {catalogs} tab and pick one.
+?Add a new catalog
+-On the {catalogs} tab tap the add button.
+-Enter its name and address (OPDS link), then Save.
+>catalogs|Open catalogs
+
+@settings|Settings, backup|Back up and restore on another phone
+?Where are the settings?
+-In the {settings} tab at the bottom, or in the menu while reading.
+-There is a search field at the top if you know a setting's name.
+>settings|Open settings
+?Back up and restore
+-{settings} → Backup and restore.
+-The backup goes into a file you can restore on another phone: bookmarks, notes, reading state, settings.
+>backup|Backup and restore
+
+@faq|Frequently asked|A book does not open, deleting…
+?A book does not open
+-The file may be damaged, or its format is not supported.
+-Supported: EPUB, FB2, MOBI, AZW, PDB, TXT, HTML. PDF is not opened.
+?A book disappeared from the list
+-If its file is gone, delete the book from the list: long press → Delete book.
+-Add it again: {library} → Add book.
+?How can I support the app?
+-In the Home menu: About Rovka Reader → Support. Completely voluntary, nothing is locked without it.

@@ -1,0 +1,141 @@
+# Rovka Reader súgó. Formátum: "@kulcs|Cím|Alcím" új téma, "?" kérdés, "-" lépés,
+# ">művelet|Gomb felirata" gomb a végén. {kulcs} = az app egy gombja ikonnal.
+
+@start|Első lépések|Könyv hozzáadása, megnyitás más appból
+?Könyv hozzáadása a telefonról
+-Nyisd meg a {library} fület alul.
+-Koppints a Könyv hozzáadása gombra.
+-Válaszd ki a könyveket (egyszerre többet is). EPUB, FB2, MOBI, TXT, HTML megy.
+-A könyvek bemásolódnak a könyvtárba, és megjelennek az Összes könyv listában.
+>add_book|Könyv hozzáadása
+?Megnyitás fájlkezelőből vagy a böngészőből
+-A fájlkezelőben vagy a letöltéseknél koppints a könyvre.
+-Válaszd a Megnyitás ezzel: Rovka Reader lehetőséget.
+-A könyv megnyílik, és bekerül a könyvtárba is.
+?Könyv letöltése egy online katalógusból
+-Nyisd meg a {catalogs} fület.
+-Válassz egy katalógust, keress vagy böngéssz, és koppints a könyvre.
+-A letöltött könyv a könyvtárba kerül.
+>catalogs|Katalógusok
+
+@read|Olvasás|Lapozás, érintési zónák, olvasó menü
+?Lapozás
+-Koppints a képernyő jobb szélére a következő, a bal szélére az előző oldalhoz.
+-Húzással is lapozhatsz, és a hangerőgombokkal is.
+?Az olvasó menü
+-Koppints a képernyő közepére.
+-Fent a fejezetek közti ugrás és a csúszka, alul a gombok: {toc}, {bookmarks}, {search}, {tts}, {aa}.
+-A menü bezárásához koppints a szövegre.
+?Ugrás egy oldalra vagy százalékra
+-Koppints a képernyő közepére, és húzd a csúszkát.
+-Pontos oldalhoz koppints az oldalszámra a csúszka fölött.
+?Mit csináljon egy koppintás a képernyő egyes részein
+-Koppints középre, majd a menüben a {tapzones} gombra.
+-Válaszd ki a zónát, és add meg, mi történjen koppintásra és hosszú nyomásra.
+?Lapozós vagy görgetős olvasás
+-Koppints középre, majd {aa}.
+-A Lapozás résznél válaszd: Lapozós vagy Görgetős.
+
+@look|Megjelenés|Betű, margó, világos és sötét mód, színek
+?Betűméret és betűtípus
+-Olvasás közben koppints a képernyő közepére.
+-Koppints a {aa} gombra.
+-A gombokkal nagyítod vagy kicsinyíted a betűt, alatta választod a betűtípust.
+?Sötét mód
+-Koppints a képernyő közepére.
+-Koppints a {night} gombra a menü tetején. Visszaváltás ugyanígy.
+-Ha a telefonnal együtt váltson: {aa} → Kövesse a telefont.
+?Háttér: világos, szépia, sötét, fekete
+-Koppints középre, majd {aa}.
+-A Háttér résznél válassz. A sötét háttér az egész appot sötétre váltja.
+?Margók és sorköz
+-Koppints középre, majd {aa}.
+-A Sorköz és a Margók résznél válassz.
+?Saját háttér- és betűszín
+-Nyisd meg a {settings} → Oldal és elrendezés oldalt.
+-Lent: Saját színek és témák → Szövegszín vagy Háttérszín.
+-Válassz egy ajánlott színt, vagy állítsd be a csúszkákkal, majd Kész.
+>settings|Beállítások megnyitása
+?A fejléc (cím, oldalszám, akkumulátor)
+-{settings} → Fejléc és állapotsor.
+-Kapcsold ki-be, mit mutasson, és állítsd a betűméretét, színét.
+>settings|Beállítások megnyitása
+
+@notes|Tartalom, könyvjelzők, jegyzetek|Ugrás fejezetre, kiemelés, jegyzet
+?Ugrás egy fejezetre
+-Koppints középre, majd {toc}.
+-Koppints a fejezetre. A mostani fejezet ki van emelve.
+?Könyvjelző
+-Koppints középre, majd {bookmarks}, és ott: Ennél az oldalnál.
+-A könyvjelzők listájából egy koppintással visszaugrasz oda.
+?Szöveg kiemelése vagy jegyzet
+-Nyomd hosszan a szöveget, és húzd az ujjad a kijelöléshez.
+-A megjelenő sávon: Kiemelés, Jegyzet, Másolás, Megosztás vagy Keresés.
+-A kiemelések és jegyzetek a {bookmarks} listában vannak.
+?Szó jelentése szótárban
+-Nyomd hosszan a szót, majd a sávon Továbbiak → Szótár választása.
+
+@find|Keresés a szövegben|Ékezet nélkül is, léptetés a találatok közt
+?Keresés a könyvben
+-Koppints középre, majd {search}.
+-Írd be a szót. Ékezet nélkül is megtalálja: a „maria” megtalálja Máriát.
+-Az első találatnál megáll, alul a nyilakkal lépsz a következőre vagy az előzőre.
+?Keresés a saját könyveid között
+-A Kezdőlapon vagy a Könyvtárban koppints a keresőre.
+-Cím, szerző vagy sorozat, ékezet nélkül is. A találatok gépelés közben jönnek.
+
+@tts|Felolvasás|Hang, sebesség, időzítő
+?Felolvasás indítása
+-Koppints középre, majd {tts}.
+-Alul megjelenik a felolvasás sávja: lejátszás, szünet, előző és következő mondat.
+?Sebesség, hang, hangerő
+-A felolvasás sávján a csúszkákkal állítod.
+-A hangot a beállítások gombbal választod ki, a telefon felolvasó motorjából.
+?Elalvás elleni időzítő
+-A felolvasás beállításainál: Megállás, ha nem mozdul a telefon.
+-Ha egy ideig nem mozdul a telefon, a felolvasás megáll.
+
+@library|Könyvtár|Kedvencek, olvasási állapot, keresés, rendezés
+?Kedvencek
+-Nyomd hosszan a könyvet, majd koppints a szerkesztésre.
+-Kapcsold be: Kedvencek között, és Mentés.
+-A kedvencek a Kezdőlapon és a Könyvtárban is elöl vannak.
+?Olvasási állapot (Most olvasom, Később olvasom, Elolvastam)
+-A megnyitott könyv magától a Most olvasom listába kerül.
+-Kézzel: hosszan nyomd a könyvet → szerkesztés → Olvasás.
+?Rendezés
+-Egy listában nyisd meg a menüt (három pont) a fejlécben, és válaszd a Rendezést.
+-Választhatsz cím, szerző, dátum vagy más szerint.
+?Könyv törlése
+-Nyomd hosszan a könyvet, majd a szerkesztésben: Könyv törlése.
+-A könyvtárban lévő másolat törlődik, az eredeti fájl a telefonon megmarad.
+>library|Könyvtár megnyitása
+
+@catalogs|Online katalógusok|Ingyenes könyvek letöltése
+?Mi az online katalógus?
+-Ingyenes vagy saját könyvtárak listája (OPDS), ahonnan közvetlenül letölthetsz.
+-Nyisd meg a {catalogs} fület, és válassz egyet.
+?Új katalógus hozzáadása
+-A {catalogs} fülön koppints a hozzáadás gombra.
+-Add meg a nevét és a címét (OPDS link), majd Mentés.
+>catalogs|Katalógusok megnyitása
+
+@settings|Beállítások, mentés|Mentés és visszaállítás másik telefonra
+?Hol vannak a beállítások?
+-Alul a {settings} fülön, vagy olvasás közben a menüben.
+-Fent kereső is van, ha egy beállítás nevét tudod.
+>settings|Beállítások megnyitása
+?Mentés és visszaállítás
+-{settings} → Mentés és visszaállítás.
+-A mentés egy fájlba kerül, amit másik telefonon visszaállíthatsz: könyvjelzők, jegyzetek, olvasási állapot, beállítások.
+>backup|Mentés és visszaállítás
+
+@faq|Gyakori kérdések|Nem nyílik meg egy könyv, törlés…
+?Nem nyílik meg egy könyv
+-Lehet, hogy a fájl sérült, vagy nem támogatott formátumú.
+-Támogatott: EPUB, FB2, MOBI, AZW, PDB, TXT, HTML. PDF-et nem nyit meg.
+?Eltűnt egy könyv a listából
+-Ha a fájl már nincs meg, a könyvet törölheted a listából: hosszan nyomd → Könyv törlése.
+-Add hozzá újra: {library} → Könyv hozzáadása.
+?Hogyan támogathatom az appot?
+-A Kezdőlap menüjében: Rovka Readerről → Támogatás. Teljesen önkéntes, semmi nem zárul le nélküle.

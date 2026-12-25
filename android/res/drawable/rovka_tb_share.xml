@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rovka Reader: share icon for the reader menu (sized like the other 32dp menu icons, readable on light and dark) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="32dp" android:viewportWidth="32" android:viewportHeight="32">
+    <group android:translateX="4" android:translateY="4">
+        <path android:fillColor="#00000000" android:strokeColor="#FF8C8680" android:strokeWidth="2"
+            android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M12,15V4M7,8.5l5,-5l5,5M5,14v5a1,1 0,0 0,1 1h12a1,1 0,0 0,1 -1v-5"/>
+    </group>
+</vector>

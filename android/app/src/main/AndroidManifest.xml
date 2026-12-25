@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:installLocation="auto">
+
+    <supports-screens
+            android:xlargeScreens="true"
+            android:largeScreens="true"
+            android:normalScreens="true"
+            android:resizeable="true"
+            android:smallScreens="true"
+            android:anyDensity="true" />
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- Rovka Reader: no storage permission - books are added with the system file picker
+         or "Open with", and kept in the app's own folder -->
+
+    <!-- Android 11+ (API 30+) package visibility: without this the app cannot see the
+         installed TTS engines and dictionary apps -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- Rovka Reader: the phone's text tools (translate, Wikipedia, dictionaries) for selected text -->
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <package android:name="com.ngc.fora" />
+        <package android:name="com.socialnmobile.colordict" />
+        <package android:name="aarddict.android" />
+        <package android:name="itkach.aard2" />
+        <package android:name="info.softex.dictan" />
+        <package android:name="org.freedictionary" />
+        <package android:name="com.abbyy.mobile.lingvo.market" />
+        <package android:name="mnm.lite.lingoquiz" />
+        <package android:name="mnm.lingoquiz" />
+        <package android:name="org.leo.android.dict" />
+        <package android:name="com.barisatamer.popupdictionary" />
+        <package android:name="com.google.android.apps.translate" />
+        <package android:name="ru.yandex.translate" />
+        <package android:name="org.wikipedia" />
+        <package android:name="com.onyx.dict" />
+    </queries>
+
+    <application
+            android:icon="@mipmap/cr3_logo"
+            android:label="@string/app_name"
+            android:process="org.coolreader"
+            android:resizeableActivity="true"
+            android:usesCleartextTraffic="true"
+            android:allowBackup="false"
+            android:fullBackupContent="@null"
+            android:dataExtractionRules="@null"
+            tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules"
+            android:allowClearUserData="true"
+            android:localeConfig="@xml/locales_config"
+            android:enableOnBackInvokedCallback="false">
+
+        <!-- Android 16 (API 36): ideiglenes kivétel. A régi Vissza-gomb kezelés (onBackPressed, KEYCODE_BACK)
+             a fenti enableOnBackInvokedCallback="false" miatt működik tovább; az alábbi tulajdonság pedig
+             megtartja a tájolás-rögzítést tableteken is. Mindkettőt később át kell állítani (RELEASE_CHECKLIST.md). -->
+        <property
+                android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+                android:value="true" />
+
+        <meta-data
+                android:name="android.max_aspect"
+                android:value="2.1" />
+
+        <activity
+                android:name=".CoolReader"
+                android:label="@string/app_name"
+                android:exported="true"
+                android:theme="@android:style/Theme.NoTitleBar"
+                android:launchMode="singleInstance"
+                android:windowSoftInputMode="stateAlwaysHidden"
+                android:screenOrientation="sensor"
+                android:configChanges="orientation|keyboardHidden|locale|screenSize|screenLayout|layoutDirection">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- File/path patterns -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" android:host="*" />
+                <data android:scheme="content" />
+                <data android:pathPattern=".*\\.fb2\\.zip"/>
+                <data android:pathPattern=".*\\..*\\.fb2\\.zip"/>
+                <data android:pathPattern=".*\\..*\\..*\\.fb2\\.zip"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.fb2\\.zip"/>
+                <data android:pathPattern=".*\\.zip"/>
+                <data android:pathPattern=".*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.fb2"/>
+                <!-- deep inner files -->
+                <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\..*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\..*\\..*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\..*\\..*\\..*\\..*\\..*\\.fb2"/>
+                <data android:pathPattern=".*\\.fb3"/>
+                <data android:pathPattern=".*\\..*\\.fb3"/>
+                <data android:pathPattern=".*\\..*\\..*\\.fb3"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.fb3"/>
+                <data android:pathPattern=".*\\.txt"/>
+                <data android:pathPattern=".*\\.html"/>
+                <data android:pathPattern=".*\\.xhtml"/>
+                <data android:pathPattern=".*\\.htm"/>
+                <data android:pathPattern=".*\\.epub"/>
+                <data android:pathPattern=".*\\..*\\.epub"/>
+                <data android:pathPattern=".*\\..*\\..*\\.epub"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.epub"/>
+                <data android:pathPattern=".*\\.fb2\\.epub"/>
+                <data android:pathPattern=".*\\..*\\.fb2\\.epub"/>
+                <data android:pathPattern=".*\\..*\\..*\\.fb2\\.epub"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.fb2\\.epub"/>
+                <data android:pathPattern=".*\\.pdb"/>
+                <data android:pathPattern=".*\\.docx"/>
+                <data android:pathPattern=".*\\.odt"/>
+                <data android:pathPattern=".*\\..*\\.odt"/>
+                <data android:pathPattern=".*\\..*\\..*\\.odt"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.odt"/>
+                <data android:pathPattern=".*\\.prc"/>
+                <data android:pathPattern=".*\\.pml"/>
+                <data android:pathPattern=".*\\.mobi"/>
+                <data android:pathPattern=".*\\..*\\.mobi"/>
+                <data android:pathPattern=".*\\..*\\..*\\.mobi"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.mobi"/>
+                <data android:pathPattern=".*\\.fb2\\.mobi"/>
+                <data android:pathPattern=".*\\..*\\.fb2\\.mobi"/>
+                <data android:pathPattern=".*\\..*\\..*\\.fb2\\.mobi"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.fb2\\.mobi"/>
+                <data android:pathPattern=".*\\.azw"/>
+                <data android:pathPattern=".*\\.tcr"/>
+            </intent-filter>
+
+            <!-- MIME types -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" android:host="*"/>
+                <data android:scheme="content" android:host="*"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="text/html"/>
+                <data android:mimeType="application/x-cbr"/>
+                <data android:mimeType="application/x-cbz"/>
+                <data android:mimeType="application/zip"/>
+                <data android:mimeType="application/fb2"/>
+                <data android:mimeType="application/fb2.zip"/>
+                <data android:mimeType="application/fb3"/>
+                <data android:mimeType="application/epub"/>
+                <data android:mimeType="application/epub+zip"/>
+                <data android:mimeType="application/x-fictionbook"/>
+                <data android:mimeType="application/x-fictionbook+xml"/>
+                <data android:mimeType="application/x-pilot-prc"/>
+                <data android:mimeType="application/x-mobipocket-ebook"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+                <data android:mimeType="application/vnd.oasis.opendocument.text"/>
+                <data android:mimeType="application/octet-stream"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Database service -->
+        <service
+                android:name=".db.CRDBService"
+                android:enabled="true"
+                android:exported="false" />
+
+        <!-- TTS control service -->
+        <service
+                android:name=".tts.TTSControlService"
+                android:enabled="true"
+                android:exported="false"
+                android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

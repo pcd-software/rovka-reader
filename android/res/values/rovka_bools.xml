@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rovka Reader: set to true once the app is published on Google Play.
+         Until then the share sheet has no "Reading with Rovka Reader" line. -->
+    <bool name="rovka_play_listed">false</bool>
+</resources>

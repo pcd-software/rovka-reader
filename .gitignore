@@ -1,0 +1,9 @@
+hs_err_pid*.log
+replay_pid*.log
+/.idea/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+/rovka_history_report.txt

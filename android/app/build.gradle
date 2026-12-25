@@ -1,0 +1,155 @@
+apply plugin: 'com.android.application'
+
+// Rovka Reader: version from version.properties
+def rovkaVersion = new Properties()
+def rovkaVersionFile = rootProject.file('version.properties')
+if (rovkaVersionFile.exists())
+    rovkaVersionFile.withInputStream { rovkaVersion.load(it) }
+def rovkaVersionCode = (rovkaVersion.getProperty('VERSION_CODE', '1')).toInteger()
+def rovkaVersionName = "${rovkaVersion.getProperty('VERSION_MAJOR', '0')}.${rovkaVersion.getProperty('VERSION_MINOR', '1')}.${rovkaVersionCode}"
+
+android {
+    namespace "org.coolreader"
+    compileSdkVersion 36
+    // Rovka Reader: on the android block (not in defaultConfig), so the release build finds this
+    // NDK's tools too when it extracts the native symbol table into the App Bundle
+    ndkVersion "23.1.7779620"
+    // buildToolsVersion "33.0.0"  // removed; let AGP pick the right version
+
+    defaultConfig {
+        applicationId "ro.pcd.rovka"
+        minSdkVersion 24
+        targetSdkVersion 36
+        versionCode rovkaVersionCode
+        versionName rovkaVersionName
+        // Rovka Reader: only the English and Hungarian translations go into the app;
+        // the other translations stay in the repo (hidden), they may be completed later
+        resourceConfigurations += ['en', 'hu']
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_static"
+                cppFlags ""
+            }
+        }
+    }
+    sourceSets {
+        main {
+            setRoot('src/main')
+            aidl.srcDirs = ['../../android/src']
+            java.srcDirs = ['../../android/src']
+            res.srcDirs = ['../../android/res']
+            // java.exclude 'org/coolreader/plugins/litres/**'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            debuggable false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules-optimize.pro'
+            externalNativeBuild {
+                cmake {
+                    arguments "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                }
+            }
+            // Rovka Reader: the native library goes into the app stripped (much smaller download);
+            // its symbol table goes into the App Bundle, so Play Console can show readable
+            // native crash stacks (no separate debug symbol upload needed)
+            ndk {
+                debugSymbolLevel 'SYMBOL_TABLE'
+            }
+        }
+        release_stripped {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules-optimize.pro'
+            externalNativeBuild {
+                cmake {
+                    arguments "-DCMAKE_BUILD_TYPE=Release"
+                }
+            }
+        }
+        debug {
+            minifyEnabled false
+            shrinkResources false
+            jniDebuggable true
+            debuggable true
+            externalNativeBuild {
+                cmake {
+                    arguments "-DCMAKE_BUILD_TYPE=Debug"
+                }
+            }
+            packagingOptions{
+                doNotStrip "**/*.so"
+            }
+        }
+    }
+    gradle.projectsEvaluated {
+        tasks.withType(JavaCompile) {
+            options.compilerArgs << "-Xlint:unchecked"
+        }
+    }
+    // https://developer.android.com/studio/build/configure-apk-splits
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a' //select ABIs to build APKs for
+            universalApk true //generate an additional APK that contains all the ABIs
+        }
+    }
+     // map for the version code
+    project.ext.abiCodes = [
+            'armeabi': 1,
+            'armeabi-v7a': 2,
+            'arm64-v8a': 6,
+            'mips': 3,
+            'mips64': 7,
+            'x86': 4,
+            'x86_64': 5
+    ]
+    android.applicationVariants.all { variant ->
+        variant.outputs.each { output ->
+            // Stores the value of ext.abiCodes that is associated with the ABI for this variant.
+            def baseAbiVersionCode = project.ext.abiCodes.get(output.getFilter(com.android.build.OutputFile.ABI))
+            if (baseAbiVersionCode != null) {
+                // Variant 1: small version code increment for various ABI (old behaviour)
+                output.versionCodeOverride = variant.versionCode + baseAbiVersionCode
+                // Variant 2: big version code increment for various ABI
+                //output.versionCodeOverride = variant.versionCode + 1000000*baseAbiVersionCode
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path "CMakeLists.txt"
+        }
+    }
+    lintOptions {
+        disable 'MissingTranslation'
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }
+    compileOptions {
+        // Java 17 (Rovka Reader)
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+
+    implementation project(path: ':genrescollection')
+    // --- Added AndroidX dependencies ---
+    implementation "androidx.core:core:1.13.1"
+    implementation "androidx.documentfile:documentfile:1.0.1"
+    // Rovka Reader: voluntary support (one-time products, nothing is unlocked)
+    implementation "com.android.billingclient:billing:9.1.0"
+    // the billing library brings kotlin-stdlib 1.8.22, an older dependency kotlin-stdlib-jdk7/jdk8 1.6.21:
+    // the BOM aligns them (since 1.8 the jdk7/jdk8 parts are empty), otherwise "Duplicate class kotlin..."
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
+}

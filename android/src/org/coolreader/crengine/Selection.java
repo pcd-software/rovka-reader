@@ -1,0 +1,40 @@
+/*
+ * CoolReader for Android
+ * Copyright (C) 2011 Vadim Lopatin <coolreader.org@gmail.com>
+ *
+ * This program is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ */
+
+package org.coolreader.crengine;
+
+public class Selection {
+	// IN
+	public int startX;
+	public int startY;
+	public int endX;
+	public int endY;
+	// OUT
+	public String startPos; 
+	public String endPos;
+	public String text;
+	public String chapter;
+	public int percent;
+	// Rovka Reader: footnotes next to the selection { href1, label1, ... } (or null),
+	// and the position of the notes part of the book (or null)
+	public String[] noteLinks;
+	public String notesStart;
+	
+	boolean isEmpty() { return startPos==null || endPos==null; }
+}

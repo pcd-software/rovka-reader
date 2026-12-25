@@ -1,0 +1,10 @@
+
+add_subdirectory(libpng)
+add_subdirectory(libjpeg)
+add_subdirectory(freetype)
+add_subdirectory(harfbuzz)
+add_subdirectory(fribidi)
+add_subdirectory(libunibreak)
+add_subdirectory(qimagescale)
+add_subdirectory(zstd)
+add_subdirectory(utf8proc)
